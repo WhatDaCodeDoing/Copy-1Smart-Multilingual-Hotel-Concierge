@@ -6,6 +6,140 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
+
+
+/* WEBSITE FEEDBACK */
+#feedbackWidget {
+  display:none;
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:min(350px,calc(100vw - 30px));
+  z-index:9999;
+  font-family:inherit;
+}
+
+#feedbackWelcome,#feedbackFormPanel {
+  position:relative;
+  background:white;
+  border:1px solid #dce5de;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+
+#feedbackWelcome { margin-top:75px; }
+
+#feedbackMascot {
+  position:absolute;
+  width:135px;
+  height:135px;
+  object-fit:contain;
+  right:10px;
+  bottom:calc(100% - 25px);
+  animation:elephantWave 2s ease-in-out infinite;
+}
+
+@keyframes elephantWave {
+  0%,100% { transform:rotate(0); }
+  25% { transform:rotate(4deg) translateY(-3px); }
+  50% { transform:rotate(-4deg) translateY(-5px); }
+  75% { transform:rotate(3deg); }
+}
+
+.feedback-title {
+  color:#244b3b;
+  font-size:18px;
+}
+
+.feedback-copy {
+  color:#52645a;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.feedback-primary {
+  background:#244b3b;
+  color:white;
+  border:0;
+  border-radius:22px;
+  padding:11px 18px;
+  cursor:pointer;
+}
+
+.feedback-secondary {
+  background:white;
+  color:#244b3b;
+  border:1px solid #ccc;
+  border-radius:22px;
+  padding:10px 18px;
+  cursor:pointer;
+}
+
+#feedbackFormPanel {
+  display:none;
+  max-height:75vh;
+  overflow-y:auto;
+}
+
+.feedback-stars {
+  display:flex;
+  gap:7px;
+  margin-top:7px;
+}
+
+.feedback-stars button {
+  width:42px;
+  height:40px;
+  border:1px solid #ddd;
+  border-radius:9px;
+  background:#f8faf8;
+  color:#aaa;
+  font-size:22px;
+}
+
+.feedback-stars button.selected {
+  color:#e5a526;
+  background:#fff8e8;
+}
+
+.feedback-question { margin:15px 0; }
+
+.feedback-question label,
+.feedback-field-label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  color:#344b3d;
+}
+
+.feedback-field {
+  box-sizing:border-box;
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border:1px solid #d8e1da;
+  border-radius:9px;
+  font:inherit;
+}
+
+@media(max-width:480px) {
+  #feedbackWidget {
+    right:14px;
+    bottom:12px;
+    width:calc(100vw - 28px);
+  }
+  #feedbackMascot {
+    width:173px;
+    height:173px;
+    right:5px;
+    bottom:calc(100% - 35px);
+  }
+  #feedbackWelcome{
+    margin-top:105px;
+  }
+}
+
   /* =================================
      1. GLOBAL
   ================================= */
@@ -560,28 +694,156 @@
 
   }
 
-  /* =================================
-     13. DESKTOP
-     1000px and above
-  ================================= */
 
-  @media (min-width: 1000px) {
+/* =================================
+   13. DESKTOP
+================================= */
 
-    .categories {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .place-list {
-      column-count: 4;
-      column-gap: 20px;
-    }
-
-    main {
-      padding-left: 28px;
-      padding-right: 28px;
-    }
-
+@media (min-width: 1000px) {
+  .categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+
+  .place-list {
+    column-count: 4;
+    column-gap: 20px;
+  }
+
+  main {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+/* =================================
+   CUTE FEEDBACK CARD
+================================= */
+
+#feedbackWelcome,
+#feedbackFormPanel {
+  background:
+    radial-gradient(circle at 95% 8%,
+      rgba(215,232,211,.65) 0 5px,
+      transparent 6px),
+    radial-gradient(circle at 8% 90%,
+      rgba(242,222,190,.55) 0 7px,
+      transparent 8px),
+    linear-gradient(145deg,#fffdf5,#f3f8ef) !important;
+
+  border: 2px solid #d7e6d5;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(36,75,59,.16);
+}
+
+.feedback-title {
+  color: #244b3b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.feedback-copy {
+  color: #617466;
+  line-height: 1.8;
+}
+
+/* RATING QUESTION CARDS */
+
+.feedback-question {
+  background: rgba(255,255,255,.72);
+  border: 1px solid #dce9dc;
+  border-radius: 16px;
+  padding: 13px;
+  margin: 14px 0;
+  box-shadow: 0 3px 9px rgba(36,75,59,.05);
+}
+
+/* RATING STARS */
+
+.feedback-stars {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.feedback-stars button {
+  width: 44px;
+  height: 44px;
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce8d9;
+  border-radius: 50%;
+  background: #fffdf5;
+  color: #c5c8b9;
+  font-size: 23px;
+  box-shadow: 0 3px 7px rgba(36,75,59,.08);
+  transition: all .2s ease;
+}
+
+.feedback-stars button.selected {
+  background: linear-gradient(145deg,#fff1bd,#ffe19a);
+  border: 2px solid #e7bd59;
+  color: #d99a22;
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(220,170,65,.2);
+}
+
+.feedback-stars button:hover {
+  transform: translateY(-3px);
+}
+
+/* TEXT FIELDS */
+
+.feedback-field {
+  background: #fffefa;
+  border: 1px solid #d7e6d5;
+  border-radius: 12px;
+  outline: none;
+}
+
+.feedback-field:focus {
+  border-color: #8eae91;
+  box-shadow: 0 0 0 3px rgba(142,174,145,.15);
+}
+
+/* BUTTONS */
+
+.feedback-primary {
+  background: linear-gradient(135deg,#315d48,#244b3b);
+  border-radius: 24px;
+  box-shadow: 0 4px 10px rgba(36,75,59,.15);
+  transition: transform .2s ease;
+}
+
+.feedback-primary:active {
+  transform: scale(.96);
+}
+
+.feedback-secondary {
+  border-radius: 24px;
+  border-color: #d7e6d5;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .feedback-question {
+    padding: 11px;
+  }
+
+  .feedback-stars {
+    gap: 6px;
+  }
+
+  .feedback-stars button {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+  }
+}
+
 
 </style>
 
@@ -677,80 +939,6 @@
   </div>
 </section>
 
-
-<!-- SHARE YOUR MOMENT -->
-<div id="guestUploadSection"
-  style="margin:25px 0;padding:18px;
-  background:#f6f7f5;border-radius:14px;
-  border:1px solid #e2e8e3;">
-
-  <h3 id="guestUploadTitle"
-    style="color:#244b3b;margin-top:0;">
-    แบ่งปันช่วงเวลาของคุณ
-  </h3>
-
-  <p id="guestUploadDescription"
-    style="font-size:14px;color:#666;">
-    แบ่งปันภาพความประทับใจของคุณกับสถานที่แห่งนี้
-  </p>
-
-  
-<label id="guestImageLabel"
-  for="guestImageFile"
-  style="display:inline-block;
-  padding:10px 18px;
-  background:#244b3b;
-  color:white;
-  border-radius:20px;
-  cursor:pointer;
-  font-weight:bold;">
-  <span id="guestFileButtonText">เลือกรูปภาพ</span>
-</label>
-
-<span id="guestFileName"
-  style="font-size:13px;color:#666;margin-left:8px;">
-  ยังไม่ได้เลือกไฟล์
-</span>
-
-<input
-  type="file"
-  id="guestImageFile"
-  accept="image/jpeg,image/png,image/webp"
-  style="position:absolute;
-  width:1px;height:1px;
-  opacity:0;overflow:hidden;">
-
-
-  <label id="guestCaptionLabel"
-    for="guestImageCaption">
-    คำบรรยายภาพ
-  </label>
-
-  <textarea
-    id="guestImageCaption"
-    rows="3"
-    maxlength="300"
-    placeholder="เล่าความประทับใจของคุณ..."
-    style="width:100%;padding:12px;
-    margin:8px 0;border:1px solid #ddd;
-    border-radius:10px;resize:vertical;">
-  </textarea>
-
-  <button
-    id="guestUploadButton"
-    onclick="submitGuestImage()"
-    style="width:100%;padding:14px;
-    background:#244b3b;color:white;
-    border:0;border-radius:25px;
-    font-weight:bold;">
-    ส่งภาพ
-  </button>
-
-  <p id="guestUploadStatus"
-    style="font-size:14px;line-height:1.6;">
-  </p>
-</div>
-
     <p id="detailDistance"></p>
     <p id="detailAddress"></p>
 
@@ -790,6 +978,76 @@
     </button>
   </div>
 </footer>
+
+
+<!-- WEBSITE FEEDBACK -->
+<div id="feedbackWidget">
+
+  <section id="feedbackWelcome">
+
+    <img id="feedbackMascot"
+      src="https://res.cloudinary.com/qmt4fd7d/image/upload/v1797668887/%E0%B8%94%E0%B8%B5%E0%B9%84%E0%B8%8B%E0%B8%99%E0%B9%8C%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD_2.png"
+      alt="Elephant Mascot">
+
+    <button onclick="dismissFeedback()"
+      style="position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;">
+      ×
+    </button>
+
+    <h3 class="feedback-title" id="fbWelcomeTitle"></h3>
+    <p class="feedback-copy" id="fbWelcomeText"></p>
+
+    <button class="feedback-primary"
+      id="fbStart" onclick="openFeedbackForm()">
+    </button>
+
+  </section>
+
+  <section id="feedbackFormPanel">
+
+    <button onclick="dismissFeedback()"
+      style="float:right;border:0;background:none;font-size:22px;">
+      ×
+    </button>
+
+    <h3 class="feedback-title" id="fbFormTitle"></h3>
+    <p class="feedback-copy" id="fbIntro"></p>
+
+    <div class="feedback-question">
+      <label id="fbOverallLabel"></label>
+      <div class="feedback-stars" id="fbOverall"></div>
+    </div>
+
+    <div class="feedback-question">
+      <label id="fbEaseLabel"></label>
+      <div class="feedback-stars" id="fbEase"></div>
+    </div>
+
+    <div class="feedback-question">
+      <label id="fbInfoLabel"></label>
+      <div class="feedback-stars" id="fbInfo"></div>
+    </div>
+
+    <label class="feedback-field-label" id="fbCommentLabel"></label>
+    <textarea id="fbComment" class="feedback-field" rows="2"></textarea>
+
+    <label class="feedback-field-label" id="fbRequestLabel"
+      style="margin-top:12px;"></label>
+    <textarea id="fbRequest" class="feedback-field" rows="2"></textarea>
+
+    <p id="fbStatus" aria-live="polite"></p>
+
+    <button class="feedback-primary"
+      id="fbSubmit" onclick="submitWebsiteFeedback()">
+    </button>
+
+    <button class="feedback-secondary"
+      id="fbBack" onclick="showFeedbackWelcome()">
+    </button>
+
+  </section>
+</div>
+
 
 <!-- ADMIN IMAGE MANAGER -->
 <section id="adminPanel" style="
@@ -897,109 +1155,7 @@
         beauty: "美容・ウェルネス"
       }
     };
-    // ==========================================
-// SHARE YOUR MOMENT - MULTILINGUAL
-// ==========================================
-
-const guestUploadTranslations = {
-  th: {
-    title: "แบ่งปันช่วงเวลาของคุณ",
-    description: "แบ่งปันภาพความประทับใจของคุณกับสถานที่แห่งนี้",
-    imageLabel: "เลือกรูปภาพ",
-    captionLabel: "คำบรรยายภาพ",
-    placeholder: "เล่าความประทับใจของคุณ...",
-    button: "ส่งภาพ",
-    chooseFile: "กรุณาเลือกรูปภาพก่อน",
-    noPlace: "กรุณาเลือกสถานที่ก่อนส่งภาพ",
-    invalidType: "รองรับเฉพาะ JPG, PNG และ WEBP",
-    tooLarge: "รูปภาพต้องมีขนาดไม่เกิน 5 MB",
-    uploading: "กำลังส่งภาพ...",
-    success: "ส่งภาพสำเร็จแล้ว ขอบคุณที่แบ่งปันโมเมนต์กับเรา ❤️",
-    failed: "ส่งภาพไม่สำเร็จ: ",
-    readError: "ไม่สามารถอ่านไฟล์รูปภาพได้",
-    noFile: "ยังไม่ได้เลือกไฟล์",
-  },
-
-  en: {
-    title: "Share Your Moment",
-    description: "Share your memorable moments at this place.",
-    imageLabel: "Choose a photo",
-    captionLabel: "Photo caption",
-    placeholder: "Tell us about your experience...",
-    button: "Share Photo",
-    chooseFile: "Please choose a photo first.",
-    noPlace: "Please select a place first.",
-    invalidType: "Only JPG, PNG and WEBP are supported.",
-    tooLarge: "Image size must not exceed 5 MB.",
-    uploading: "Uploading your photo...",
-    success: "Photo shared successfully. Thank you for sharing! ❤️",
-    failed: "Upload failed: ",
-    readError: "No file chosen",
-    noFile: "No file chosen",
-  },
-
-  ja: {
-    title: "思い出をシェア",
-    description: "この場所での素敵な思い出を写真でシェアしましょう。",
-    imageLabel: "写真を選択",
-    captionLabel: "写真の説明",
-    placeholder: "感想や思い出を入力してください...",
-    button: "写真を投稿",
-    chooseFile: "写真を選択してください。",
-    noPlace: "先に場所を選択してください。",
-    invalidType: "JPG、PNG、WEBP形式のみ対応しています。",
-    tooLarge: "画像サイズは5MB以下にしてください。",
-    uploading: "写真をアップロードしています...",
-    success: "写真を投稿しました。ありがとうございます！❤️",
-    failed: "アップロードに失敗しました: ",
-    readError: "ファイルが選択されていません",
-    noFile: "ファイルが選択されていません",
-  }
-};
-
-
-
-function updateGuestUploadLanguage() {
-  const lang = ["th", "en", "ja"].includes(currentLanguage)
-    ? currentLanguage
-    : "th";
-
-  const t = guestUploadTranslations[lang];
-
-  const elements = {
-    guestUploadTitle: t.title,
-    guestUploadDescription: t.description,
-    guestCaptionLabel: t.captionLabel,
-    guestUploadButton: t.button
-  };
-
-  Object.entries(elements).forEach(([id, value]) => {
-    const element = document.getElementById(id);
-    if (element) element.textContent = value;
-  });
-
-  const caption = document.getElementById("guestImageCaption");
-  if (caption) caption.placeholder = t.placeholder;
-
-  // ข้อความแจ้งเตือนและสถานะ
-  const status = document.getElementById("guestUploadStatus");
-
-  if (status && status.dataset.messageKey) {
-    status.textContent = t[status.dataset.messageKey] || "";
-  }
-
-  // ปุ่มเลือกไฟล์
-  const fileLabel = document.getElementById("guestFileButtonText");
-  if (fileLabel) fileLabel.textContent = t.imageLabel;
-  // เปลี่ยนข้อความเมื่อยังไม่ได้เลือกไฟล์
-const fileName = document.getElementById("guestFileName");
-const fileInput = document.getElementById("guestImageFile");
-
-if (fileName && fileInput && !fileInput.files.length) {
-  fileName.textContent = t.noFile;
-}
-}
-
+    
 
 // ==========================================
 // PLACE GALLERY - MULTILINGUAL
@@ -1045,8 +1201,7 @@ function updateGalleryLanguage() {
 
      function changeLanguage(lang, button) {
       currentLanguage = lang;
-       updateGuestUploadLanguage();
-       updateGalleryLanguage();
+       updateGalleryLanguage(); updateFeedbackLanguage();
       const words = translations[lang];
 
       Object.keys(words).forEach(key => {
@@ -1899,159 +2054,6 @@ function submitAdminImage() {
   reader.readAsDataURL(file);
 }
 
-
-// ==========================================
-// GUEST IMAGE UPLOAD - FRONTEND
-// ==========================================
-
-function getGuestSessionId() {
-  let sessionId = localStorage.getItem("guestSessionId");
-
-  if (!sessionId) {
-    sessionId = (
-      crypto.randomUUID() + crypto.randomUUID()
-    ).replace(/-/g, "");
-
-    localStorage.setItem("guestSessionId", sessionId);
-  }
-
-  return sessionId;
-}
-
-
-function submitGuestImage() {
-  const fileInput = document.getElementById("guestImageFile");
-  const captionInput = document.getElementById("guestImageCaption");
-  const status = document.getElementById("guestUploadStatus");
-  const button = document.getElementById("guestUploadButton");
-
-  const lang = ["th", "en", "ja"].includes(currentLanguage)
-    ? currentLanguage
-    : "th";
-
-  const messages = {
-    th: {
-      selectPlace: "กรุณาเลือกสถานที่ก่อนส่งภาพ",
-      selectFile: "กรุณาเลือกรูปภาพก่อน",
-      invalidType: "รองรับเฉพาะ JPG, PNG และ WEBP",
-      tooLarge: "รูปภาพต้องมีขนาดไม่เกิน 5 MB",
-      uploading: "กำลังส่งภาพไปยังโรงแรม...",
-      failed: "ไม่สามารถส่งภาพได้",
-      success: "ส่งภาพสำเร็จแล้ว ขอบคุณที่แบ่งปันโมเมนต์กับเรา ❤️",
-      error: "ส่งภาพไม่สำเร็จ: ",
-      readError: "ไม่สามารถอ่านไฟล์รูปภาพได้",
-    },
-    en: {
-      selectPlace: "Please select a place before uploading.",
-      selectFile: "Please choose an image first.",
-      invalidType: "Only JPG, PNG, and WEBP images are supported.",
-      tooLarge: "Image size must not exceed 5 MB.",
-      uploading: "Uploading your photo to the hotel...",
-      failed: "Unable to upload the image.",
-      success: "Photo uploaded successfully! Thank you for sharing your moment with us ❤️",
-      error: "Upload failed: ",
-      readError: "Unable to read the image file.",
-    },
-    ja: {
-      selectPlace: "写真を投稿する前に場所を選択してください。",
-      selectFile: "写真を選択してください。",
-      invalidType: "JPG、PNG、WEBP形式の画像のみ対応しています。",
-      tooLarge: "画像サイズは5MB以下にしてください。",
-      uploading: "ホテルに写真をアップロードしています...",
-      failed: "写真をアップロードできませんでした。",
-      success: "写真を投稿しました！思い出を共有していただきありがとうございます ❤️",
-      error: "アップロードに失敗しました：",
-      readError: "画像ファイルを読み込めませんでした。",
-    }
-  };
-
-  const t = messages[lang];
-  function showGuestStatus(messageKey) {
-  status.dataset.messageKey = messageKey;
-  status.textContent = messages[lang][messageKey];
-}
-  const file = fileInput.files[0];
-
-  if (!selectedPlace || !selectedPlace.id) {
-  showGuestStatus("selectPlace");
-  return;
-}
-
-if (!file) {
-  showGuestStatus("selectFile");
-  return;
-}
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
-
-  if (!allowedTypes.includes(file.type)) {
-    showGuestStatus("invalidType");
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    showGuestStatus("tooLarge");
-    return;
-  }
-
-  const placeId = selectedPlace.id;
-  const caption = captionInput.value.trim();
-  const sessionId = getGuestSessionId();
-
-  button.disabled = true;
-  showGuestStatus("uploading");
-
-  const reader = new FileReader();
-
-  reader.onload = function(event) {
-    google.script.run
-      .withSuccessHandler(function(result) {
-        button.disabled = false;
-
-        if (!result || !result.success) {
-          status.textContent = t.failed;
-          return;
-        }
-
-        const ownerKey = "imageOwner_" + result.imageId;
-
-        localStorage.setItem(
-          ownerKey,
-          result.ownerToken
-        );
-
-        fileInput.value = "";
-        captionInput.value = "";
-
-        showGuestStatus("success");
-
-        loadPlaceGallery(placeId);
-      })
-      .withFailureHandler(function(error) {
-        button.disabled = false;
-        status.textContent =
-          t.error + (error && error.message ? error.message : "Unknown error");
-      })
-      .uploadGuestImage(
-        placeId,
-        event.target.result,
-        file.name,
-        caption,
-        sessionId
-      );
-  };
-
-  reader.onerror = function() {
-    button.disabled = false;
-    showGuestStatus("readError");
-  };
-
-  reader.readAsDataURL(file);
-}
-
     
 // ==========================================
 // ADMIN IMAGE MANAGER - LOAD & DELETE
@@ -2157,31 +2159,223 @@ function deleteAdminImage(imageId, card) {
     .deleteImageByAdmin(imageId, pin);
 }
 
-   // ==========================================
-// GUEST FILE NAME DISPLAY
-// ==========================================
 
-const guestFileInput = document.getElementById("guestImageFile");
 
-if (guestFileInput) {
-  guestFileInput.addEventListener("change", function() {
+const feedbackTexts = {
+  th: {
+    welcomeTitle:"ขอเวลาสักครู่นะครับ 💚",
+    welcomeText:"ช้างน้อยอยากชวนคุณช่วยประเมินเว็บไซต์ เพื่อให้เราพัฒนาได้ดียิ่งขึ้น",
+    start:"เริ่มประเมิน",
+    title:"ประเมินเว็บไซต์",
+    intro:"ให้คะแนน 1–5 โดย 5 คือดีที่สุด",
+    overall:"1. ความพึงพอใจโดยรวม",
+    ease:"2. ความง่ายในการใช้งาน",
+    info:"3. คุณภาพและประโยชน์ของข้อมูล",
+    comment:"ความคิดเห็นเพิ่มเติม (ไม่บังคับ)",
+    request:"สิ่งที่อยากให้ปรับปรุง (ไม่บังคับ)",
+    submit:"ส่งแบบประเมิน",
+    back:"ย้อนกลับ",
+    required:"กรุณาให้คะแนนครบทั้ง 3 ข้อ",
+    sending:"กำลังบันทึก...",
+    success:"ขอบคุณมากครับ 💚",
+    error:"ส่งไม่สำเร็จ กรุณาลองอีกครั้ง"
+  },
+  en: {
+    welcomeTitle:"May we have a moment? 💚",
+    welcomeText:"Our little elephant would love your feedback to help improve this website.",
+    start:"Give feedback",
+    title:"Website feedback",
+    intro:"Rate from 1–5, where 5 is the best.",
+    overall:"1. Overall satisfaction",
+    ease:"2. Ease of use",
+    info:"3. Quality of information",
+    comment:"Additional comments (optional)",
+    request:"What should we improve? (optional)",
+    submit:"Submit feedback",
+    back:"Back",
+    required:"Please rate all three questions.",
+    sending:"Saving...",
+    success:"Thank you for your feedback! 💚",
+    error:"Submission failed. Please try again."
+  },
+  ja: {
+    welcomeTitle:"少しお時間をいただけますか？ 💚",
+    welcomeText:"ウェブサイト改善のため、ゾウさんと一緒にご感想をお聞かせください。",
+    start:"アンケートを始める",
+    title:"ウェブサイトの評価",
+    intro:"1～5で評価してください。5が最高です。",
+    overall:"1. 総合満足度",
+    ease:"2. 使いやすさ",
+    info:"3. 情報の質と有用性",
+    comment:"ご意見・ご感想（任意）",
+    request:"改善してほしい点（任意）",
+    submit:"回答を送信",
+    back:"戻る",
+    required:"3つすべての項目を評価してください。",
+    sending:"保存しています...",
+    success:"ご協力ありがとうございます！ 💚",
+    error:"送信できませんでした。もう一度お試しください。"
+  }
+};
 
-    const lang = ["th", "en", "ja"].includes(currentLanguage)
-      ? currentLanguage
-      : "th";
+const fbRatings = {
+  overallRating:0,
+  easeOfUse:0,
+  informationQuality:0
+};
 
-    const fileName = document.getElementById("guestFileName");
+function updateFeedbackLanguage() {
+  const t = feedbackTexts[currentLanguage] || feedbackTexts.th;
 
-    if (!fileName) return;
+  const ids = {
+    fbWelcomeTitle:"welcomeTitle",
+    fbWelcomeText:"welcomeText",
+    fbStart:"start",
+    fbFormTitle:"title",
+    fbIntro:"intro",
+    fbOverallLabel:"overall",
+    fbEaseLabel:"ease",
+    fbInfoLabel:"info",
+    fbCommentLabel:"comment",
+    fbRequestLabel:"request",
+    fbSubmit:"submit",
+    fbBack:"back"
+  };
 
-    const file = this.files[0];
-
-    fileName.textContent = file
-      ? file.name
-      : guestUploadTranslations[lang].noFile;
-
+  Object.keys(ids).forEach(id => {
+    document.getElementById(id).textContent = t[ids[id]];
   });
-} 
+}
+
+function renderFeedbackStars() {
+  const groups = [
+    ["overallRating","fbOverall"],
+    ["easeOfUse","fbEase"],
+    ["informationQuality","fbInfo"]
+  ];
+
+  groups.forEach(([key,id]) => {
+    const el = document.getElementById(id);
+    el.innerHTML = "";
+
+    for (let i=1; i<=5; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "★";
+      b.className = i <= fbRatings[key] ? "selected" : "";
+      b.onclick = () => {
+        fbRatings[key] = i;
+        renderFeedbackStars();
+      };
+      el.appendChild(b);
+    }
+  });
+}
+
+function openFeedbackForm() {
+  document.getElementById("feedbackWelcome").style.display = "none";
+  document.getElementById("feedbackFormPanel").style.display = "block";
+}
+
+function showFeedbackWelcome() {
+  document.getElementById("feedbackFormPanel").style.display = "none";
+  document.getElementById("feedbackWelcome").style.display = "block";
+}
+
+function dismissFeedback() {
+  localStorage.setItem(
+    "hotelFeedbackSnoozeUntil",
+    String(Date.now() + 3 * 24 * 60 * 60 * 1000)
+  );
+  document.getElementById("feedbackWidget").style.display = "none";
+}
+
+function submitWebsiteFeedback() {
+  const t = feedbackTexts[currentLanguage] || feedbackTexts.th;
+  const status = document.getElementById("fbStatus");
+  const button = document.getElementById("fbSubmit");
+
+  if (!fbRatings.overallRating ||
+      !fbRatings.easeOfUse ||
+      !fbRatings.informationQuality) {
+    status.textContent = t.required;
+    return;
+  }
+
+  const data = {
+    overallRating:fbRatings.overallRating,
+    easeOfUse:fbRatings.easeOfUse,
+    informationQuality:fbRatings.informationQuality,
+    comment:document.getElementById("fbComment").value,
+    request:document.getElementById("fbRequest").value,
+    language:currentLanguage
+  };
+
+  button.disabled = true;
+  status.textContent = t.sending;
+
+  google.script.run
+    .withSuccessHandler(result => {
+      button.disabled = false;
+
+      if (!result || !result.success) {
+        status.textContent = t.error;
+        return;
+      }
+
+      localStorage.setItem("hotelFeedbackSubmitted","true");
+      status.textContent = t.success;
+
+      document.getElementById("fbSubmit").style.display = "none";
+      document.getElementById("fbBack").style.display = "none";
+    })
+    .withFailureHandler(error => {
+      button.disabled = false;
+      status.textContent = t.error;
+    })
+    .saveWebsiteFeedback(data);
+}
+
+function initializeFeedbackInvitation() {
+  const widget = document.getElementById("feedbackWidget");
+
+  updateFeedbackLanguage();
+  renderFeedbackStars();
+
+  if (localStorage.getItem("hotelFeedbackSubmitted") === "true") return;
+
+  if (sessionStorage.getItem("hotelFeedbackCounted") !== "true") {
+    sessionStorage.setItem("hotelFeedbackCounted","true");
+
+    const count = Number(
+      localStorage.getItem("hotelFeedbackSessionCount") || 0
+    ) + 1;
+
+    localStorage.setItem("hotelFeedbackSessionCount",String(count));
+  }
+
+  const sessions = Number(
+    localStorage.getItem("hotelFeedbackSessionCount") || 0
+  );
+
+  const snooze = Number(
+    localStorage.getItem("hotelFeedbackSnoozeUntil") || 0
+  );
+
+  if (sessions < 3 || Date.now() < snooze) return;
+
+  setTimeout(() => {
+    if (localStorage.getItem("hotelFeedbackSubmitted") !== "true") {
+      widget.style.display = "block";
+    }
+  },3000);
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initializeFeedbackInvitation
+);
+
 
   </script>
 
